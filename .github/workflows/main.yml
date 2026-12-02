@@ -18,7 +18,7 @@ jobs:
     permissions:
       contents: read
       pages: write # Required to publish the built artifact to GitHub Pages.
-      id-token: write # Required by GitHub Pages deployment's OIDC authentication.
+      id-token: write # Required by GitHub Pages deploymentʼs OIDC authentication.
 
     environment:
       name: github-pages
@@ -47,6 +47,10 @@ jobs:
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9
         with:
           path: _site
+
+      - name: Wait for artifact to be listed
+        # Right after upload, the artifact list can leave out the new artifact for several seconds: actions/deploy-pages#451.
+        run: sleep 10
 
       - name: Deploy to GitHub Pages
         id: deployment
